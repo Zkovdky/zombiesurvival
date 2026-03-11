@@ -1,0 +1,55 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using Sandbox.Utility
+@using ZombieSurvival.PlayerLogic
+@inherits PanelComponent
+@namespace Sandbox
+
+<root>
+	<div class="backdrop @(IsScoreboardOpened ? "active" : "")"></div>
+	<div class="overlay @( IsScoreboardOpened ? "active" : "" )">
+		<div class="logo">
+			 <Image Texture=@LogoTexture/>
+		</div>
+		<h1 class="title">SCOREBOARD</h1>
+		<div class="separator-h"></div>
+		@foreach ( var player in Connection.All )
+		{
+			<div class="player-card" onclick=@(() => Log.Info(player.SteamId))>
+				<div class="player-info">
+					<img class="avatar" src="avatar:@player.SteamId"/>
+					<p class="name">@player.DisplayName</p>
+					@if (player.IsHost)
+					{
+						<p class="tag">Host</p>
+					}
+					@if ( player.IsConnecting )
+					{
+						<p class="tag">Connecting</p>
+					}
+					@if ( Player.Get( player ).IsDeveloper() )
+					{
+						<p class="tag">Developer</p>
+					}
+				</div>
+				@* <p class="stat">@player.GetInt( "kills" )</p> *@
+				<p class="ping">@player.Ping ms</p>
+			</div>
+		}
+	</div>
+</root>
+
+@code
+{
+
+	[Property] public bool IsScoreboardOpened { get; set; }
+	[Property] public Texture LogoTexture { get; set; }
+
+	protected override void OnUpdate()
+	{
+		IsScoreboardOpened = Input.Down( "score" );
+		// StateHasChanged();
+	}
+
+	protected override int BuildHash() => System.HashCode.Combine( IsScoreboardOpened );
+}

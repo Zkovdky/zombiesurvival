@@ -1,0 +1,19 @@
+{
+  "Prefab": {
+    "_type": "gameobject",
+    "prefab": "prefabs/items/w_m4a1.prefab"
+  },
+  "Icon": null,
+  "Name": "USP",
+  "Description": "M4A1 стрелять ган пушка.",
+  "Price": 228,
+  "WorldModel": "models/weapons/sbox_assault_m4a1/w_m4a1.vmdl",
+  "ViewModel": "models/weapons/sbox_assault_m4a1/v_m4a1.vmdl",
+  "WorldModelOffset": "4.276317,-0.2723317,-5.337875",
+  "WorldModelHoldType": "Rifle",
+  "__references": [
+    "facepunch.v_m4a1#152506",
+    "facepunch.w_m4a1#154378"
+  ],
+  "__version": 0
+}

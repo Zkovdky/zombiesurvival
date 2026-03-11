@@ -1,0 +1,20 @@
+{
+  "Prefab": {
+    "_type": "gameobject",
+    "prefab": "prefabs/items/w_physgun.prefab"
+  },
+  "Icon": null,
+  "Name": "PhysGun",
+  "Description": "Physgun не стрелять",
+  "Price": 228,
+  "ViewModel": "models/weapons/sbox_physgun/v_physgun.vmdl",
+  "WorldModel": "models/weapons/sbox_physgun/w_physgun.vmdl",
+  "WorldModelOffset": "4.025713,1.061659,-5.943577",
+  "WorldModelRotationOffset": "0,0,0",
+  "WorldModelHoldType": "Physgun",
+  "__references": [
+    "facepunch.v_physgun#154013",
+    "facepunch.w_physgun#154012"
+  ],
+  "__version": 0
+}

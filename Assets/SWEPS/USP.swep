@@ -1,0 +1,19 @@
+{
+  "Prefab": {
+    "_type": "gameobject",
+    "prefab": "prefabs/items/w_usp.prefab"
+  },
+  "Icon": null,
+  "Name": "USP",
+  "Description": "ЮСП стрелять ган пушка.",
+  "Price": 228,
+  "WorldModel": "models/weapons/sbox_pistol_usp/w_usp.vmdl",
+  "ViewModel": "models/weapons/sbox_pistol_usp/v_usp.vmdl",
+  "WorldModelOffset": "3.522022,0.0188098,-2.893136",
+  "WorldModelHoldType": "Pistol",
+  "__references": [
+    "facepunch.v_usp#152496",
+    "facepunch.w_usp#152497"
+  ],
+  "__version": 0
+}

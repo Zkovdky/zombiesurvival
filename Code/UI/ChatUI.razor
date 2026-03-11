@@ -1,0 +1,86 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using ZombieSurvival.PlayerLogic;
+@inherits PanelComponent
+@namespace Sandbox
+
+<root>
+	<div class="chat-shell @(IsOpen ? "active" : "")">
+		<div class="chat-header">CHAT</div>
+		<div class="chat-list">
+			@if ( ChatTransiever.LocalChat is not null )
+			{
+				@foreach ( var msg in ChatTransiever.LocalChat.Messages )
+				{
+					<div class="chat-line">
+						<span class="author">@msg.SenderDisplayName:</span>
+						<span class="text">@msg.Text</span>
+					</div>
+				}
+			}
+		</div>
+		<div class="chat-input-row">
+			<input class="chat-input" type="text" @bind="DraftMessage" placeholder="Type message..." />
+			<button class="send-button" type="button">Send</button>
+		</div>
+	</div>
+</root>
+
+@code
+{
+	[Property] public bool IsOpen { get; set; }
+	private string DraftMessage { get; set; } = string.Empty;
+
+	private int _lastCount;
+	private RealTimeUntil _autoClose;
+
+	protected override void OnStart()
+	{
+		_lastCount = 0;
+		_autoClose = 0f;
+	}
+
+	protected override void OnUpdate()
+	{
+		if ( IsProxy ) return;
+
+		if ( Input.Pressed( "chat" ) )
+		{
+			if ( IsOpen )
+			{
+					ChatTransiever.SendMessage("");
+			}
+			if ( !IsOpen )
+			{
+				IsOpen = true;
+			}
+		}
+
+		if ( Input.Pressed( "menu" ) )
+		{
+			IsOpen = false;
+		}
+
+		var messageCount = ChatTransiever.LocalChat?.Messages.Count ?? 0;
+		if ( messageCount != _lastCount )
+		{
+			_lastCount = messageCount;
+			IsOpen = true;
+			_autoClose = 8f;
+		}
+
+		if ( IsOpen && _autoClose )
+		{
+			IsOpen = false;
+		}
+
+		Mouse.Visible = IsOpen;
+	}
+
+	protected override void OnDestroy()
+	{
+		Mouse.Visible = false;
+	}
+
+	protected override int BuildHash() => System.HashCode.Combine( IsOpen, ChatTransiever.LocalChat?.Messages.Count ?? 0 );
+}

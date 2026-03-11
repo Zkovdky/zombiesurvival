@@ -1,0 +1,20 @@
+{
+  "Prefab": {
+    "_type": "gameobject",
+    "prefab": "prefabs/items/w_spaghelli.prefab"
+  },
+  "Icon": null,
+  "Name": "Spaghelli",
+  "Description": null,
+  "Price": 0,
+  "ViewModel": "models/weapons/sbox_shotgun_spaghellim4/v_spaghellim4.vmdl",
+  "WorldModel": "models/weapons/sbox_shotgun_spaghellim4/w_spaghellim4.vmdl",
+  "WorldModelOffset": "5.724675,-0.6840256,-5.746588",
+  "WorldModelRotationOffset": "0,0,0",
+  "WorldModelHoldType": "Shotgun",
+  "__references": [
+    "facepunch.v_spaghellim4#150536",
+    "facepunch.w_spaghellim4#144906"
+  ],
+  "__version": 0
+}
